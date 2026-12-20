@@ -1,6 +1,6 @@
 import type {Movie} from "@/types/movie"
 
-interface MoviesResponse {
+ type MoviesResponse = {
     results: Movie[]
 }
 

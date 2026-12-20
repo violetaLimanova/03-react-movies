@@ -46,11 +46,13 @@ export function MovieModal({ movie, onClose }: MovieModalProps) {
         >
           <X size={20} />
         </button>
-        <img
-          className={styles.image}
-          src={`https://image.tmdb.org/t/p/original${movie.backdrop_path}`}
-          alt="Movie title"
-        />
+        {movie.backdrop_path && (
+          <img
+            className={styles.image}
+            src={`https://image.tmdb.org/t/p/original${movie.backdrop_path}`}
+            alt={movie.title}
+          />
+        )}
         <div className={styles.content}>
           <h2 id={titleId} className={styles.title}>
             {movie.title}
@@ -60,7 +62,7 @@ export function MovieModal({ movie, onClose }: MovieModalProps) {
             <strong>Release Date:</strong> {movie.release_date}
           </p>
           <p>
-            <strong>Rating:</strong> {movie.vote_average}
+            <strong>Rating:</strong> {movie.vote_average.toFixed(1)}/10
           </p>
         </div>
       </div>
