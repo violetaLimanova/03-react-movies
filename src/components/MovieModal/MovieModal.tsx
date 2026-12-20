@@ -1,0 +1,70 @@
+import React, { useEffect, useId } from "react";
+import styles from "./MovieModal.module.css";
+import type { Movie } from "@/types/movie";
+import { X } from "lucide-react";
+import { createPortal } from "react-dom";
+
+type MovieModalProps = {
+  movie: Movie;
+  onClose: () => void;
+};
+
+export function MovieModal({ movie, onClose }: MovieModalProps) {
+  const titleId = useId();
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = "";
+    };
+  }, [onClose]);
+
+  const handleBackdropClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (e.target === e.currentTarget) onClose();
+  };
+
+  return createPortal(
+    <div className={styles.backdrop} onClick={handleBackdropClick}>
+      <div
+        className={styles.modal}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+      >
+        <button
+          type="button"
+          className={styles.closeButton}
+          aria-label="Close"
+          onClick={onClose}
+        >
+          <X size={20} />
+        </button>
+        <img
+          className={styles.image}
+          src={`https://image.tmdb.org/t/p/original${movie.backdrop_path}`}
+          alt="Movie title"
+        />
+        <div className={styles.content}>
+          <h2 id={titleId} className={styles.title}>
+            {movie.title}
+          </h2>
+          <p className={styles.overview}>{movie.overview}</p>
+          <p>
+            <strong>Release Date:</strong> {movie.release_date}
+          </p>
+          <p>
+            <strong>Rating:</strong> {movie.vote_average}
+          </p>
+        </div>
+      </div>
+    </div>,
+    document.body,
+  );
+}
